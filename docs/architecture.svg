@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="432" viewBox="0 0 1120 432" role="img" aria-labelledby="title desc">
+<title id="title">LIMBIRD AI Agent Harness architecture</title>
+<desc id="desc">Qwen chooses a plan. Python checks it, reuses cached values and reads any missing fields. A lookup gets one retry. Complete inputs produce a calculation, while two timeouts stop the run.</desc>
+<rect width="1120" height="432" rx="20" fill="#0c1e31"/>
+<g font-family="DejaVu Sans, sans-serif">
+<g fill="#a0bed6" font-size="15" font-weight="bold" letter-spacing="2">
+<text x="38" y="45">01  /  MODEL</text><text x="402" y="45">02  /  PYTHON HARNESS</text><text x="813" y="45">03  /  OUTPUT</text>
+</g>
+<rect x="36" y="70" width="300" height="124" rx="12" fill="#1a3651" stroke="#3e6280"/>
+<rect x="400" y="70" width="348" height="124" rx="12" fill="#123c43" stroke="#49c9b5"/>
+<rect x="812" y="70" width="272" height="124" rx="12" fill="#123c43" stroke="#49c9b5"/>
+<g fill="#f8fbff" font-size="23" font-weight="bold">
+<text x="56" y="108">Qwen2.5 · 0.5B</text><text x="422" y="108">Check plan &amp; memory</text><text x="832" y="108">Calculate</text>
+</g>
+<g font-size="18" fill="#d1e1ed">
+<text x="56" y="142">Select a metric and</text><text x="56" y="168">rank missing fields</text>
+<text x="422" y="142">Allow required fields only</text><text x="422" y="168">Reuse successful reads</text>
+<text x="832" y="142">Return percentage,</text><text x="832" y="168">trace and memory</text>
+</g>
+<g stroke="#67dcca" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round">
+<path d="M336 132H394m-9 -7 9 7-9 7 M748 132H806m-9 -7 9 7-9 7"/>
+<path d="M468 194V276m-7 -9 7 9 7 -9 M676 282V200m-7 9 7 -9 7 9"/>
+</g>
+<g fill="#9ce5dc" font-size="16">
+<text x="457" y="240" text-anchor="end">Missing input</text><text x="688" y="240">Value found</text>
+</g>
+<rect x="400" y="282" width="348" height="116" rx="12" fill="#1a3651" stroke="#3e6280"/>
+<rect x="812" y="282" width="272" height="116" rx="12" fill="#412f32" stroke="#df946d"/>
+<g fill="#fff" font-size="22" font-weight="bold">
+<text x="422" y="322">Read a value</text><text x="832" y="322">Stop and log</text>
+</g>
+<g font-size="18" fill="#d1e1ed">
+<text x="422" y="353">Look up a fictional</text><text x="422" y="378">company record</text>
+<text x="832" y="353">Two timeouts</text><text x="832" y="378">No numeric answer</text>
+</g>
+<path d="M400 309H317Q302 309 302 324V357Q302 372 317 372H394m-9 -7 9 7-9 7M748 340H806m-9 -7 9 7-9 7" stroke="#ffc592" stroke-width="2.5" fill="none" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="274" y="331" text-anchor="end" fill="#ffc592" font-weight="bold" font-size="19">First timeout</text>
+<text x="274" y="359" text-anchor="end" fill="#d1e1ed" font-size="18">Retry once</text>
+</g>
+</svg>

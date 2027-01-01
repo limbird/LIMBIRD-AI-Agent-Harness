@@ -1,0 +1,97 @@
+{
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "device": "cpu",
+  "runs": [
+    {
+      "question": "What was the year-over-year revenue growth rate?",
+      "planner": "Qwen/Qwen2.5-0.5B-Instruct",
+      "status": "ok",
+      "answer": "20.00%",
+      "trace": [
+        {
+          "step": 1,
+          "event": "plan",
+          "metric": "growth"
+        },
+        {
+          "step": 2,
+          "event": "choose_read",
+          "field": "revenue_2024"
+        },
+        {
+          "step": 3,
+          "event": "timeout",
+          "field": "revenue_2024",
+          "attempt": 1,
+          "simulated": true
+        },
+        {
+          "step": 4,
+          "event": "retry",
+          "field": "revenue_2024"
+        },
+        {
+          "step": 5,
+          "event": "read_value",
+          "field": "revenue_2024",
+          "value": 100,
+          "attempt": 2
+        },
+        {
+          "step": 6,
+          "event": "read_value",
+          "field": "revenue_2025",
+          "value": 120,
+          "attempt": 1
+        },
+        {
+          "step": 7,
+          "event": "calculate",
+          "metric": "growth",
+          "answer": "20.00%"
+        }
+      ],
+      "memory": {
+        "revenue_2024": 100,
+        "revenue_2025": 120
+      }
+    },
+    {
+      "question": "What was the net profit margin for the current year?",
+      "planner": "Qwen/Qwen2.5-0.5B-Instruct",
+      "status": "ok",
+      "answer": "15.00%",
+      "trace": [
+        {
+          "step": 1,
+          "event": "plan",
+          "metric": "margin"
+        },
+        {
+          "step": 2,
+          "event": "memory_hit",
+          "field": "revenue_2025",
+          "value": 120
+        },
+        {
+          "step": 3,
+          "event": "read_value",
+          "field": "net_profit_2025",
+          "value": 18,
+          "attempt": 1
+        },
+        {
+          "step": 4,
+          "event": "calculate",
+          "metric": "margin",
+          "answer": "15.00%"
+        }
+      ],
+      "memory": {
+        "revenue_2024": 100,
+        "revenue_2025": 120,
+        "net_profit_2025": 18
+      }
+    }
+  ]
+}
